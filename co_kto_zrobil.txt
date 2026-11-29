@@ -1,0 +1,1 @@
+dominik -> inicjalizacja repo, konfiguracja .gitignore, utworzenie README.md
