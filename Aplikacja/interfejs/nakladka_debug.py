@@ -16,4 +16,9 @@ def rysuj_nakladke_debug(ekran, wiezyczka, lista_wrogow, czcionka):
     for wrog in lista_wrogow:
         etykieta = f"P:{wrog.priorytet:4.1f} d:{wrog.dystans:3.0f}"
         napis = czcionka.render(etykieta, True, (235, 240, 250))
-        ekran.blit(napis, (int(wrog.x - napis.get_width() / 2), int(wrog.y + wrog.promien + 4)))
+        tx = int(wrog.x - napis.get_width() / 2)
+        tx = max(4, min(ustawienia.SZEROKOSC_ARENY - napis.get_width() - 4, tx))
+        ty = int(wrog.y + wrog.promien + 4)
+        if ty + napis.get_height() > ustawienia.WYSOKOSC_ARENY - 4:
+            ty = int(wrog.y - wrog.promien - napis.get_height() - 12)
+        ekran.blit(napis, (tx, max(4, ty)))

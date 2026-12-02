@@ -9,7 +9,34 @@ class Baza:
         self.promien = float(ustawienia.PROMIEN_BAZY)
         self.hp_max = int(hp)
         self.hp = int(hp)
+        self.tarcza_max = max(0, int(round(self.hp_max * ustawienia.BAZA_TARCZA_MAX_PROCENT)))
+        self.tarcza = 0
         self.licznik_trafienia = 0
+
+    def przyjmij_obrazenia(self, obrazenia):
+        if obrazenia <= 0 or self.hp <= 0:
+            return
+        pochloniete = min(self.tarcza, int(obrazenia))
+        self.tarcza -= pochloniete
+        reszta = int(obrazenia) - pochloniete
+        if reszta > 0:
+            self.hp = max(0, self.hp - reszta)
+        self.licznik_trafienia = 12
+
+    def ulecz_za_zabojstwo(self, typ_wroga):
+        ile_hp = int(ustawienia.LECZENIE_ZA_ZABICIE.get(typ_wroga, 0))
+        if ile_hp <= 0 or self.hp <= 0:
+            return
+        brakujace_hp = max(0, self.hp_max - self.hp)
+        do_hp = min(ile_hp, brakujace_hp)
+        self.hp += do_hp
+        nadwyzka = ile_hp - do_hp
+        if nadwyzka > 0 and self.tarcza_max > 0:
+            self.tarcza = min(self.tarcza_max, self.tarcza + nadwyzka)
+
+    def odnow_po_fali(self):
+        if ustawienia.ODNOWIENIE_HP_PO_FALI and self.hp > 0:
+            self.hp = self.hp_max
 
 
 class Wiezyczka:

@@ -50,7 +50,6 @@ def generuj_wykresy_porownawcze(sciezka_csv=DOMYSLNA_SCIEZKA_CSV, katalog_wyjsci
     fig.suptitle("Porównanie strategii celowania (30 symulacji, szum radaru ±25 px)", fontsize=12)
     fig.tight_layout()
     fig.savefig(cel / "porownanie_botow.png", dpi=160)
-    fig.savefig(cel / "porownanie_botow.eps")
     plt.close(fig)
     return cel / "porownanie_botow.png"
 

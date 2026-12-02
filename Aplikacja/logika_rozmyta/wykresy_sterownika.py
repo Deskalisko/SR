@@ -43,7 +43,6 @@ def zapisz_wykresy_sterownika(katalog_wyjsciowy):
         ax.legend(loc="center right", fontsize=8, ncol=2)
         fig.tight_layout()
         fig.savefig(cel / f"{nazwa_pliku}.png", dpi=160)
-        fig.savefig(cel / f"{nazwa_pliku}.eps")
         plt.close(fig)
 
     d_siatka = np.linspace(0.0, 650.0, 45)
@@ -64,7 +63,6 @@ def zapisz_wykresy_sterownika(katalog_wyjsciowy):
     fig.colorbar(powierzchnia, shrink=0.55, aspect=12, label="Priorytet")
     fig.tight_layout()
     fig.savefig(cel / "powierzchnia_tsk2.png", dpi=160)
-    fig.savefig(cel / "powierzchnia_tsk2.eps")
     plt.close(fig)
 
 

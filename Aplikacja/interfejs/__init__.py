@@ -2,7 +2,7 @@ from .ekran_skalowanie import przelacz_okno, przelicz_pozycje_myszy, wyrenderuj_
 from .hud import inicjalizuj_czcionki, rysuj_hud
 from .nakladka_debug import rysuj_nakladke_debug
 from .obsluga_wejscia import obsluz_zdarzenia
-from .podpowiedz_celu import kolor_priorytetu, rysuj_podpowiedzi_manualne
+from .podpowiedz_celu import kolor_priorytetu, rysuj_obwodki_priorytetu
 from .renderer_planszy import rysuj_plansze
 
 __all__ = [
@@ -11,7 +11,7 @@ __all__ = [
     "rysuj_nakladke_debug",
     "obsluz_zdarzenia",
     "kolor_priorytetu",
-    "rysuj_podpowiedzi_manualne",
+    "rysuj_obwodki_priorytetu",
     "rysuj_plansze",
     "przelacz_okno",
     "przelicz_pozycje_myszy",

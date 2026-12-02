@@ -17,7 +17,7 @@ def kolor_priorytetu(priorytet):
     return (r, g, b)
 
 
-def rysuj_podpowiedzi_manualne(ekran, lista_wrogow):
+def rysuj_obwodki_priorytetu(ekran, lista_wrogow):
     if not lista_wrogow:
         return
 

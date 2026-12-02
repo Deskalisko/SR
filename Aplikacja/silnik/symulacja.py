@@ -20,8 +20,7 @@ def _przesun_wrogow(lista_wrogow, baza, wiezyczka, radar_rng):
         dy = baza.y - wrog.y
         d = math.hypot(dx, dy)
         if d <= baza.promien:
-            baza.hp = max(0, baza.hp - wrog.obrazenia)
-            baza.licznik_trafienia = 12
+            baza.przyjmij_obrazenia(wrog.obrazenia)
             do_usuniecia.append(wrog)
             continue
 
@@ -50,7 +49,7 @@ def _odleglosc_odcinka_od_punktu(x1, y1, x2, y2, px, py):
     return math.hypot(px - rzut_x, py - rzut_y)
 
 
-def _przesun_pociski(lista_pociskow, lista_wrogow, wiezyczka):
+def _przesun_pociski(lista_pociskow, lista_wrogow, wiezyczka, baza):
     pozostale = []
     zabici = 0
     zdobyte_punkty = 0
@@ -76,6 +75,7 @@ def _przesun_pociski(lista_pociskow, lista_wrogow, wiezyczka):
                     lista_wrogow.remove(wrog)
                     if wrog is wiezyczka.aktualny_cel:
                         wiezyczka.aktualny_cel = None
+                    baza.ulecz_za_zabojstwo(wrog.typ)
                     zabici += 1
                     zdobyte_punkty += wrog.punkty
                 break
@@ -128,8 +128,8 @@ def uruchom_symulacje(
             przelacz_okno,
             rysuj_hud,
             rysuj_nakladke_debug,
+            rysuj_obwodki_priorytetu,
             rysuj_plansze,
-            rysuj_podpowiedzi_manualne,
             wyrenderuj_na_ekran,
         )
 
@@ -152,9 +152,21 @@ def uruchom_symulacje(
             0,
             0,
             0,
+            0,
         )
 
-    baza, wiezyczka, generator, radar_rng, lista_wrogow, lista_pociskow, klatka, zabici, wynik_pkt = _reset_stanu()
+    (
+        baza,
+        wiezyczka,
+        generator,
+        radar_rng,
+        lista_wrogow,
+        lista_pociskow,
+        klatka,
+        zabici,
+        wynik_pkt,
+        ostatnia_wyczyszczona_fala,
+    ) = _reset_stanu()
 
     try:
         while stan["dziala"]:
@@ -170,7 +182,18 @@ def uruchom_symulacje(
                         stan["wygrana"] = False
                     stan["zmien_limit_fal"] = False
                 if reset_zadany:
-                    baza, wiezyczka, generator, radar_rng, lista_wrogow, lista_pociskow, klatka, zabici, wynik_pkt = _reset_stanu()
+                    (
+                        baza,
+                        wiezyczka,
+                        generator,
+                        radar_rng,
+                        lista_wrogow,
+                        lista_pociskow,
+                        klatka,
+                        zabici,
+                        wynik_pkt,
+                        ostatnia_wyczyszczona_fala,
+                    ) = _reset_stanu()
                     stan["koniec_gry"] = False
                     stan["wygrana"] = False
 
@@ -179,7 +202,7 @@ def uruchom_symulacje(
                 klatka += 1
                 generator.aktualizuj(klatka, lista_wrogow)
                 _przesun_wrogow(lista_wrogow, baza, wiezyczka, radar_rng)
-                lista_pociskow, nowi_zabici, nowe_pkt = _przesun_pociski(lista_pociskow, lista_wrogow, wiezyczka)
+                lista_pociskow, nowi_zabici, nowe_pkt = _przesun_pociski(lista_pociskow, lista_wrogow, wiezyczka, baza)
                 zabici += nowi_zabici
                 wynik_pkt += nowe_pkt
 
@@ -196,6 +219,11 @@ def uruchom_symulacje(
                     stan["koniec_gry"] = True
                     stan["wygrana"] = False
                     break
+
+                if generator.czy_fala_wyczyszczona(lista_wrogow) and generator.biezaca_fala > ostatnia_wyczyszczona_fala:
+                    ostatnia_wyczyszczona_fala = generator.biezaca_fala
+                    baza.odnow_po_fali()
+                    generator.rozpocznij_przerwe(klatka)
 
                 if generator.czy_koniec_fal(lista_wrogow):
                     stan["koniec_gry"] = True
@@ -231,13 +259,11 @@ def uruchom_symulacje(
 
             stan["strzal_manualny"] = False
 
-            if kroki == 0 and (stan["tryb_manualny"] or stan["debug"]) and lista_wrogow:
-                wybierz_funkcje_bota(stan["tryb_bota"])(lista_wrogow)
-
             if tryb_graficzny:
+                if lista_wrogow:
+                    wybierz_funkcje_bota(stan["tryb_bota"])(lista_wrogow)
                 rysuj_plansze(powierzchnia_logiczna, baza, wiezyczka, lista_wrogow, lista_pociskow)
-                if stan["tryb_manualny"]:
-                    rysuj_podpowiedzi_manualne(powierzchnia_logiczna, lista_wrogow)
+                rysuj_obwodki_priorytetu(powierzchnia_logiczna, lista_wrogow)
                 if stan["debug"]:
                     rysuj_nakladke_debug(powierzchnia_logiczna, wiezyczka, lista_wrogow, czcionki["maly"])
                 rysuj_hud(
@@ -275,6 +301,7 @@ def uruchom_symulacje(
         "klatki": klatka,
         "osiagnieta_fala": generator.biezaca_fala,
         "pozostale_hp": baza.hp,
+        "pozostala_tarcza": baza.tarcza,
         "pokonani_wrogowie": zabici,
         "przelaczenia_celu": wiezyczka.przelaczenia_celu,
         "punkty": wynik_pkt,

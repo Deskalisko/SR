@@ -30,7 +30,7 @@ class GeneratorFal:
         ile = ustawienia.FALA_BAZOWA_LICZBA_WROGOW + nr * ustawienia.FALA_PRZYROST_WROGOW
         interwal = max(
             ustawienia.FALA_INTERWAL_MIN,
-            ustawienia.FALA_INTERWAL_START - (nr - 1) * ustawienia.FALA_INTERWAL_SPADEK,
+            int(round(ustawienia.FALA_INTERWAL_START - (nr - 1) * ustawienia.FALA_INTERWAL_SPADEK)),
         )
         mnoznik_v = ustawienia.FALA_MNOZNIK_PREDKOSCI_START + (nr - 1) * ustawienia.FALA_PRZYROST_PREDKOSCI
         mnoznik_hp = 1.0 + max(0, nr - (ustawienia.FALA_PRZYROST_HP_OD - 1)) * ustawienia.FALA_PRZYROST_HP
@@ -47,9 +47,15 @@ class GeneratorFal:
             self.kolejka_spawn.append((klatka_spawnu, wrog))
             klatka_spawnu += interwal
 
-        self.pauza_do_klatki = klatka_spawnu + ustawienia.PRZERWA_MIEDZY_FALAMI
+        self.pauza_do_klatki = klatka_spawnu
         if self.liczba_fal is not None and self.biezaca_fala >= self.liczba_fal:
             self.wszystkie_wygenerowane = True
+
+    def rozpocznij_przerwe(self, klatka):
+        self.pauza_do_klatki = max(self.pauza_do_klatki, klatka + ustawienia.PRZERWA_MIEDZY_FALAMI)
+
+    def czy_fala_wyczyszczona(self, aktywni_wrogowie):
+        return self.biezaca_fala > 0 and not self.kolejka_spawn and not aktywni_wrogowie
 
     def ustaw_tryb_bez_limitu(self, bez_limitu):
         if bez_limitu:

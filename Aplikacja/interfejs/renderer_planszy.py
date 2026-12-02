@@ -31,6 +31,9 @@ def _rysuj_baze_i_wiezyczke(ekran, baza, wiezyczka):
 
     pygame.draw.circle(ekran, ustawienia.KOLORY["baza"], srodek, int(baza.promien))
     pygame.draw.circle(ekran, kolor_obwodki, srodek, int(baza.promien), grubosc)
+    if baza.tarcza > 0 and baza.tarcza_max > 0:
+        grubosc_tarczy = 2 if baza.tarcza < baza.tarcza_max * 0.5 else 3
+        pygame.draw.circle(ekran, ustawienia.KOLORY["tarcza"], srodek, int(baza.promien) + 6, grubosc_tarczy)
 
     rad = math.radians(wiezyczka.kat)
     cofniecie = wiezyczka.odrzut
