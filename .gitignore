@@ -3,3 +3,31 @@ Systemy rozmyte_projekt_zaliczeniowy.pdf
 Zarządzenie 164_2023 z 29.11.2023 r. - wykorzystywanie w procesie kształcenia SI 1 (1) (1).pdf
 zasady wykorzystania AI SR.pdf
 PLAN_APLIKACJI.md
+
+# Automatycznie generowane pliki LaTeX / BibTeX / latexindent w Dokumentacja
+Dokumentacja/praca.pdf
+Dokumentacja/**/*.aux
+Dokumentacja/**/*.log
+Dokumentacja/**/*.bbl
+Dokumentacja/**/*.blg
+Dokumentacja/**/*.bcf
+Dokumentacja/**/*.run.xml
+Dokumentacja/**/*-blx.bib
+Dokumentacja/**/*.toc
+Dokumentacja/**/*.lof
+Dokumentacja/**/*.lot
+Dokumentacja/**/*.lol
+Dokumentacja/**/*.loc
+Dokumentacja/**/*.soc
+Dokumentacja/**/*.out
+Dokumentacja/**/*.synctex.gz
+Dokumentacja/**/*.synctex(busy)
+Dokumentacja/**/*.fdb_latexmk
+Dokumentacja/**/*.fls
+Dokumentacja/**/*.nav
+Dokumentacja/**/*.snm
+Dokumentacja/**/*.vrb
+Dokumentacja/**/*.idx
+Dokumentacja/**/*.ilg
+Dokumentacja/**/*.ind
+Dokumentacja/**/*.bak*
