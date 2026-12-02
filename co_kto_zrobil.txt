@@ -1,1 +1,1 @@
-dominik -> inicjalizacja repo, konfiguracja .gitignore, utworzenie README.md
+dominik -> inicjalizacja repo, konfiguracja .gitignore, utworzenie README.md, dodany szablon dokumentacji
